@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>3AMOO SENSI | Gaming Center</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--panel2:#1b1b1b;--red:#ff2638;--red2:#a80e20;--text:#f5f5f5;--muted:#a4a4a4;--line:#2b2b2b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#241015 0,#080808 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090909cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;font-size:clamp(20px,3vw,30px);letter-spacing:1px}.brand span{color:var(--red);text-shadow:0 0 16px #ff263855}
+header small{color:var(--muted)}.wrap{max-width:1200px;margin:auto;padding:25px 16px 60px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}.hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 8px}.hero p{color:var(--muted);margin:0}.badge{border:1px solid #5d2028;color:#ff9ba5;background:#241015;padding:9px 14px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 28px #0005}.metric{font-size:28px;font-weight:800;margin:8px 0}.muted{color:var(--muted);font-size:13px}.section{margin-top:24px}.section h2{font-size:21px;margin:0 0 14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button,.button{border:0;border-radius:11px;padding:11px 15px;background:var(--red);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.button:hover{filter:brightness(1.12)}button.secondary{background:#252525;border:1px solid #3a3a3a}button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#292929;border-radius:20px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a80e20,#ff2638);border-radius:20px;transition:width .3s}
+#touchPad{height:190px;border:1px dashed #6d3038;border-radius:15px;background:radial-gradient(circle,#281016,#101010);display:flex;align-items:center;justify-content:center;text-align:center;touch-action:none;position:relative;overflow:hidden;user-select:none}
+.dot{position:absolute;width:12px;height:12px;background:#ff2638;border-radius:50%;box-shadow:0 0 18px #ff2638;pointer-events:none}
+input,select{background:#090909;color:white;border:1px solid #333;border-radius:10px;padding:11px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1}.game{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px}
+.notice{background:#211014;border:1px solid #55202a;color:#ffc5cc;border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
+footer{text-align:center;color:#777;font-size:12px;margin-top:32px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.metric{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="brand">3AMOO <span>SENSI</span></div><small>GAMING PERFORMANCE CENTER</small></header>
+<main class="wrap">
+<div class="hero"><div><h1>مركز أداء الألعاب</h1><p>أدوات فعلية داخل المتصفح لمعلومات الجهاز واختبار اللمس.</p></div><span class="badge">● نسخة ويب تجريبية تعمل</span></div>
+<div class="grid">
+<div class="card"><div class="muted">البطارية</div><div class="metric" id="battery">غير متاح</div><div class="muted" id="charging">قد لا يدعم المتصفح قراءة البطارية</div></div>
+<div class="card"><div class="muted">مساحة الموقع</div><div class="metric" id="storage">—</div><div class="muted">تقدير مساحة المتصفح المتاحة</div></div>
+<div class="card"><div class="muted">الشاشة</div><div class="metric" id="screen">—</div><div class="muted" id="refresh">معدل تحديث تقديري غير متاح</div></div>
+<div class="card"><div class="muted">الاتصال</div><div class="metric" id="network">—</div><div class="muted" id="netdetail">معلومات المتصفح</div></div>
+</div>
+<div class="section two">
+<section class="card"><h2>🧹 تنظيف مساحة التطبيق</h2><p class="muted">يمكن مسح بيانات هذه الصفحة المحفوظة فقط، وليس كاش الهاتف أو التطبيقات الأخرى.</p><div class="metric" id="saved">—</div><div class="actions"><button id="clean">مسح بيانات الصفحة</button><button class="secondary" id="refreshData">تحديث المعلومات</button></div><p class="muted" id="cleanMsg" aria-live="polite"></p></section>
+<section class="card"><h2>📊 تقييم جاهزية الويب</h2><div class="metric"><span id="score">—</span><span class="muted"> / 100</span></div><div class="progress"><span id="scorebar"></span></div><p class="muted" id="scoreText">تقييم إرشادي مبني على معلومات المتصفح المتاحة فقط.</p></section>
+</div>
+<div class="section two">
+<section class="card"><h2>👆 3AMOO TOUCH LAB</h2><p class="muted">المس اللوحة أو اسحب إصبعك عليها. يسجل هذا الاختبار أحداث اللمس التي تصل إلى صفحة الويب.</p><div id="touchPad"><span id="padText">اضغط أو اسحب هنا لبدء الاختبار</span></div><div class="metric" id="touchCount">0</div><div class="muted">أحداث لمس مسجلة</div><div class="actions"><button class="secondary" id="resetTouch">إعادة الاختبار</button></div></section>
+<section class="card"><h2>🎮 مكتبة الألعاب</h2><p class="muted">أضف رابط لعبة أو تطبيق ويب تملكه، وسيظهر زر فتحه.</p><div class="row"><input id="gameName" placeholder="اسم اللعبة" maxlength="40"><input id="gameUrl" placeholder="https://example.com"></div><div class="actions"><button id="addGame">إضافة لعبة</button></div><div id="games"></div></section>
+</div>
+<div class="section two">
+<section class="card"><h2>🛠 اختصارات مفيدة</h2><p class="muted">قد لا تعمل بعض الروابط على كل متصفح أو جهاز.</p><div class="actions"><a class="button" href="https://www.google.com/search?q=Android+display+settings" target="_blank" rel="noopener">إعدادات الشاشة</a><a class="button" href="https://www.google.com/search?q=Android+battery+settings" target="_blank" rel="noopener">إعدادات البطارية</a><button class="secondary" id="fullscreen">ملء الشاشة</button></div></section>
+<section class="card"><h2>ℹ️ حدود نسخة الويب</h2><div class="notice">صفحة HTML لا تستطيع تنظيف ذاكرة التطبيقات الأخرى، أو فرض FPS، أو تغيير حساسية الشاشة، أو قراءة حرارة المعالج وFPS لعبة أخرى. هذه الوظائف تتطلب تطبيق Android أصليًا وصلاحيات وواجهات نظام مناسبة.</div></section>
+</div>
+<footer>3AMOO SENSI · واجهة ويب محلية · لا ترسل بياناتك إلى خادم</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function update(){
+  $('screen').textContent=`${innerWidth} × ${innerHeight}`;
+  $('refresh').textContent='معدل الشاشة الفعلي لا يمكن قياسه بدقة من صفحة ويب';
+  const c=navigator.connection;
+  $('network').textContent=navigator.onLine?'متصل':'غير متصل';
+  $('netdetail').textContent=c?`${c.effectiveType||'شبكة'} · ${c.downlink||'?'} Mbps`:'تفاصيل الشبكة غير مدعومة';
+  if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(e=>{$('storage').textContent=e.quota?`${(e.usage/1048576).toFixed(1)} MB`:'غير متاح';$('saved').textContent=e.quota?`${(e.usage/1048576).toFixed(1)} MB مستخدمة`:'لا توجد بيانات تقديرية'});}
+  let points=50+(navigator.onLine?15:0)+(navigator.storage?15:0)+(navigator.maxTouchPoints?20:0);
+  $('score').textContent=points;$('scorebar').style.width=points+'%';
+}
+if(navigator.getBattery){navigator.getBattery().then(b=>{function show(){$('battery').textContent=Math.round(b.level*100)+'%';$('charging').textContent=b.charging?'قيد الشحن':'غير موصول بالشاحن'}show();b.addEventListener('levelchange',show);b.addEventListener('chargingchange',show)}).catch(()=>{});}
+else $('battery').textContent='غير مدعوم';
+update();addEventListener('resize',update);addEventListener('online',update);addEventListener('offline',update);
+$('refreshData').onclick=update;
+$('clean').onclick=()=>{if(confirm('سيتم حذف إعدادات وقائمة الألعاب المحفوظة لهذه الصفحة فقط. هل تريد المتابعة؟')){localStorage.removeItem('amooGames');localStorage.removeItem('amooPrefs');$('cleanMsg').textContent='تم مسح بيانات الصفحة المحفوظة.';renderGames();update();}};
+let touches=0;const pad=$('touchPad');
+function touch(e){e.preventDefault();touches++;$('touchCount').textContent=touches;$('padText').textContent='الاختبار يعمل — حرّك إصبعك';let r=pad.getBoundingClientRect(),d=document.createElement('i');d.className='dot';d.style.left=(e.clientX-r.left-6)+'px';d.style.top=(e.clientY-r.top-6)+'px';pad.appendChild(d);setTimeout(()=>d.remove(),450);}
+pad.addEventListener('pointerdown',touch);pad.addEventListener('pointermove',e=>{if(e.buttons)touch(e)});
+$('resetTouch').onclick=()=>{touches=0;$('touchCount').textContent='0';$('padText').textContent='اضغط أو اسحب هنا لبدء الاختبار';};
+function renderGames(){let list=JSON.parse(localStorage.getItem('amooGames')||'[]');$('games').innerHTML='';list.forEach((g,i)=>{let d=document.createElement('div');d.className='game';let title=document.createElement('strong');title.textContent=g.name;let a=document.createElement('a');a.className='button';a.href=g.url;a.target='_blank';a.rel='noopener';a.textContent='فتح';let del=document.createElement('button');del.className='secondary';del.textContent='حذف';del.onclick=()=>{list.splice(i,1);localStorage.setItem('amooGames',JSON.stringify(list));renderGames()};d.append(title,a,del);$('games').appendChild(d);});}
+$('addGame').onclick=()=>{let name=$('gameName').value.trim(),url=$('gameUrl').value.trim();try{let u=new URL(url);if(!name||!['https:','http:'].includes(u.protocol))throw 0;let list=JSON.parse(localStorage.getItem('amooGames')||'[]');list.push({name,url:u.href});localStorage.setItem('amooGames',JSON.stringify(list));$('gameName').value='';$('gameUrl').value='';renderGames();}catch(e){alert('أدخل اسمًا ورابطًا صحيحًا يبدأ بـ https:// أو http://');}};
+$('fullscreen').onclick=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
+renderGames();
+</script>
+</body>
+</html>
